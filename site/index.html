@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Explore Arcade, SpeakEasy, and NextHarbor, independent web apps built by engineering manager and full-stack developer David L. Watson Jr.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="David L. Watson Jr. | App Portfolio">
+  <meta property="og:description" content="Web apps for play, learning, and getting things done.">
+  <meta property="og:url" content="https://apps.davidlwatsonjr.com/">
+  <meta property="og:image" content="https://apps.davidlwatsonjr.com/assets/social.webp">
+  <meta property="og:image:alt" content="Illustrations of a game controller, a waveform, and a compass for the three featured apps.">
+  <link rel="canonical" href="https://apps.davidlwatsonjr.com/">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <title>David L. Watson Jr. | App Portfolio</title>
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="identity" href="#top" aria-label="David L. Watson Jr. home">
+        <span class="monogram" aria-hidden="true">DW</span>
+        <span>David L. Watson Jr.</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#apps">Apps</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="theme" hidden>
+        <label class="sr-only" for="theme">Color theme</label>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent web projects</p>
+        <h1 id="hero-title">My app <em>portfolio.</em></h1>
+        <p class="lede">I’m David, an engineering manager and full-stack developer. Here are the web apps I’ve built for play, learning, and getting things done.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#apps">Explore the apps</a>
+          <a class="button secondary" href="https://resume.davidlwatsonjr.com/">View résumé</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-outer"></div>
+        <div class="orbit orbit-inner"></div>
+        <div class="tile tile-lime">✳</div>
+        <div class="tile tile-violet">D<span>W</span></div>
+        <div class="tile tile-ink">•••</div>
+        <div class="spark spark-top">✦</div>
+        <div class="spark spark-bottom">✧</div>
+      </div>
+    </section>
+
+    <section class="projects" id="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">Featured apps</h2>
+      <div class="app-grid">
+        <article class="app-card arcade" id="arcade">
+          <a class="cover" href="https://arcade.davidlwatsonjr.com/" aria-label="Play Arcade" tabindex="-1">
+            <img src="./assets/arcade.webp" alt="" width="680" height="470">
+          </a>
+          <div class="app-copy">
+            <p class="category">Games</p>
+            <h3>Arcade</h3>
+            <p>Play chess, spades, solitaire, and other classic card and board games in your browser.</p>
+            <div class="app-links">
+              <a class="button app-launch" href="https://arcade.davidlwatsonjr.com/">Play Arcade</a>
+              <a class="source-link" href="https://github.com/davidlwatsonjr/arcade" aria-label="Arcade source code on GitHub">Source code</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-card speakeasy" id="speakeasy">
+          <a class="cover" href="https://speakeasy.davidlwatsonjr.com/" aria-label="Try SpeakEasy" tabindex="-1">
+            <img src="./assets/speakeasy.webp" alt="" width="680" height="470">
+          </a>
+          <div class="app-copy">
+            <p class="category">Learning</p>
+            <h3>SpeakEasy</h3>
+            <p>Practice ASL fingerspelling, visual Braille, and Morse code with flashcards and timed quizzes.</p>
+            <div class="app-links">
+              <a class="button app-launch" href="https://speakeasy.davidlwatsonjr.com/">Try SpeakEasy</a>
+              <a class="source-link" href="https://github.com/davidlwatsonjr/speakeasy" aria-label="SpeakEasy source code on GitHub">Source code</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-card nextharbor" id="nextharbor">
+          <a class="cover" href="https://nextharbor.davidlwatsonjr.com/" aria-label="Open NextHarbor" tabindex="-1">
+            <img src="./assets/nextharbor.webp" alt="" width="680" height="470">
+          </a>
+          <div class="app-copy">
+            <p class="category">Productivity</p>
+            <h3>NextHarbor</h3>
+            <p>Capture ideas, decide what to do next, and keep up with your weekly review in a Getting Things Done workspace.</p>
+            <div class="app-links">
+              <a class="button app-launch" href="https://nextharbor.davidlwatsonjr.com/">Open NextHarbor</a>
+              <a class="source-link" href="https://github.com/davidlwatsonjr/nextharbor" aria-label="NextHarbor source code on GitHub">Source code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">More about me</h2>
+        <p>My résumé covers my work leading engineering teams and building full-stack software. You can also find my code, professional background, and personal site below.</p>
+      </div>
+      <ul class="profile-links">
+        <li><a href="https://github.com/davidlwatsonjr">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/davidlwatsonjr/">LinkedIn</a></li>
+        <li><a href="https://resume.davidlwatsonjr.com/">Résumé</a></li>
+        <li><a href="https://davidlwatsonjr.com/">Personal website</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <span>David L. Watson Jr.</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
