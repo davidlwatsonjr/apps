@@ -1,30 +1,13 @@
 .snowfall {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
+  opacity: .8;
   pointer-events: none;
 }
 
-.snowfall-toggle {
-  min-height: 44px;
-  padding: 0 10px;
-  border: 1px solid var(--hero-edge);
-  border-radius: 9px;
-  background: var(--surface);
-  color: var(--muted);
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.snowfall-toggle:hover,
-.snowfall-toggle[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-@media print {
-  .snowfall, .snowfall-toggle { display: none; }
+@media print, (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
 }

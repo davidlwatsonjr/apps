@@ -1,21 +1,9 @@
 (() => {
   const canvas = document.querySelector('.snowfall');
-  const toggle = document.querySelector('.snowfall-toggle');
   const context = canvas?.getContext('2d');
-  if (!context || !toggle) return;
+  if (!context) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const storageKey = 'snowfall-enabled';
-  let preference = null;
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (saved === 'true' || saved === 'false') preference = saved === 'true';
-  } catch {
-    // Use the current session if storage is unavailable.
-  }
-
-  let enabled;
-  let visible = false;
   let frame = 0;
   let previousTime = 0;
   let width = 0;
@@ -30,7 +18,7 @@
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     context.scale(density, density);
-    const count = Math.min(105, Math.ceil(width * height / 4700));
+    const count = Math.min(150, Math.ceil(width * height / 6200));
     flakes = Array.from({ length: count }, () => {
       const depth = Math.random();
       return {
@@ -73,9 +61,7 @@
   }
 
   function sync() {
-    enabled = preference ?? !motion.matches;
-    toggle.setAttribute('aria-pressed', String(enabled));
-    if (enabled && visible && !document.hidden) {
+    if (!motion.matches && !document.hidden) {
       if (!frame) frame = requestAnimationFrame(draw);
     } else {
       cancelAnimationFrame(frame);
@@ -85,22 +71,8 @@
     }
   }
 
-  toggle.addEventListener('click', () => {
-    preference = !enabled;
-    try {
-      localStorage.setItem(storageKey, String(preference));
-    } catch {
-      // Keep the selection for the current visit.
-    }
-    sync();
-  });
   motion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(canvas);
   sync();
-  toggle.hidden = false;
 })();
