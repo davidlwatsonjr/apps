@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://apps.davidlwatsonjr.com/sitemap.xml
+# Pages carry a noindex directive; crawling remains allowed so search engines can read it.
