@@ -4,11 +4,31 @@
   if (!context) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const maxDepth = 22;
+  const bankSpacing = 16;
   let frame = 0;
   let previousTime = 0;
   let width = 0;
   let height = 0;
   let flakes = [];
+  let bank = new Float32Array(0);
+  let bankPath;
+  let bankFill;
+
+  function shapeBank() {
+    const path = new Path2D();
+    const spacing = width / (bank.length - 1);
+    path.moveTo(0, height - bank[0]);
+    for (let i = 1; i < bank.length - 1; i++) {
+      const midpoint = height - (bank[i] + bank[i + 1]) / 2;
+      path.quadraticCurveTo(i * spacing, height - bank[i], (i + .5) * spacing, midpoint);
+    }
+    path.lineTo(width, height - bank[bank.length - 1]);
+    path.lineTo(width, height);
+    path.lineTo(0, height);
+    path.closePath();
+    return path;
+  }
 
   function resize() {
     const bounds = canvas.getBoundingClientRect();
@@ -18,6 +38,12 @@
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     context.scale(density, density);
+    const columns = Math.max(2, Math.ceil(width / bankSpacing) + 1);
+    if (bank.length !== columns) bank = new Float32Array(columns);
+    bankPath = shapeBank();
+    bankFill = context.createLinearGradient(0, height - maxDepth, 0, height);
+    bankFill.addColorStop(0, '#fff');
+    bankFill.addColorStop(1, '#c8d4ec');
     const count = Math.min(150, Math.ceil(width * height / 6200));
     flakes = Array.from({ length: count }, () => {
       const depth = Math.random();
@@ -37,25 +63,41 @@
     const elapsed = previousTime ? Math.min((time - previousTime) / 1000, .05) : 0;
     previousTime = time;
     context.clearRect(0, 0, width, height);
+    let bankChanged = false;
     for (const flake of flakes) {
       flake.phase += elapsed * .8;
       flake.x += (4 + Math.sin(flake.phase) * flake.drift) * elapsed;
       flake.y += flake.fall * elapsed;
-      if (flake.y > height + flake.radius) {
+      if (flake.x > width + flake.radius) flake.x = -flake.radius;
+      if (flake.x < -flake.radius) flake.x = width + flake.radius;
+      const column = Math.max(0, Math.min(bank.length - 1, Math.round(flake.x * (bank.length - 1) / width)));
+      if (flake.y + flake.radius >= height - bank[column]) {
+        for (let i = Math.max(0, column - 1); i <= Math.min(bank.length - 1, column + 1); i++) {
+          const depth = Math.min(maxDepth, bank[i] + flake.radius * (i === column ? .8 : .35));
+          if (bank[i] < maxDepth) {
+            bank[i] = depth;
+            bankChanged = true;
+          }
+        }
         flake.y = -flake.radius;
         flake.x = Math.random() * width;
       }
-      if (flake.x > width + flake.radius) flake.x = -flake.radius;
-      if (flake.x < -flake.radius) flake.x = width + flake.radius;
 
       context.beginPath();
       context.arc(flake.x, flake.y, flake.radius, 0, 2 * Math.PI);
       context.fillStyle = '#fff';
-      context.globalAlpha = flake.opacity;
-      context.fill();
+      context.globalAlpha = flake.opacity * .65;
       context.strokeStyle = '#7989b6';
       context.lineWidth = .65;
       context.stroke();
+      context.globalAlpha = flake.opacity;
+      context.fill();
+    }
+    if (bankChanged) bankPath = shapeBank();
+    if (bankPath) {
+      context.globalAlpha = .85;
+      context.fillStyle = bankFill;
+      context.fill(bankPath);
     }
     frame = requestAnimationFrame(draw);
   }

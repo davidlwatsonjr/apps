@@ -8,6 +8,12 @@
   pointer-events: none;
 }
 
+:root[data-theme="dark"] .snowfall { opacity: 1; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .snowfall { opacity: 1; }
+}
+
 @media print, (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
 }
