@@ -232,7 +232,7 @@ h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.055em; line-heig
 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .arcade { --cover-color: #431b80; --card-accent: #e9d9ff; --card-text: #492178; }
 .speakeasy { --cover-color: #10327e; --card-accent: #dce8ff; --card-text: #204886; }
-.nextharbor { --cover-color: #064d42; --card-accent: #d1f2da; --card-text: #185a3a; }
+.nextharbor { --cover-color: #162136; --card-accent: #b0c8f3; --card-text: #192d4a; }
 .app-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(16px, 2.1vw, 25px); }
 .category {
   padding: 4px 8px;
