@@ -234,7 +234,6 @@ h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.055em; line-heig
 .speakeasy { --cover-color: #10327e; --card-accent: #dce8ff; --card-text: #204886; }
 .nextharbor { --cover-color: #162136; --card-accent: #b0c8f3; --card-text: #192d4a; }
 .captainslog { --cover-color: #12304b; --card-accent: #d6eff0; --card-text: #12636e; }
-.captainslog .cover img { object-fit: contain; }
 .app-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(16px, 2.1vw, 25px); }
 .category {
   padding: 4px 8px;
