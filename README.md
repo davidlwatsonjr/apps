@@ -1,3 +1,3 @@
 # App portfolio
 
-A static showcase for Arcade, SpeakEasy, and NextHarbor, published at https://apps.davidlwatsonjr.com/.
+A static showcase for Arcade, SpeakEasy, NextHarbor, and Captain’s Log, published at https://apps.davidlwatsonjr.com/.
