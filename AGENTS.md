@@ -10,3 +10,7 @@
 ## Work tracking
 
 - Work tracking: before material planning or implementation, search repository GitHub Issues and the private Software Portfolio Project (see private Drive Project Index). Reuse the existing issue; create an independently verifiable issue for approved untracked work (use `to-tickets` for decomposition). Record priority, lifecycle, owner, next action, blockers/dependencies and acceptance criteria; keep stable initiative IDs. Link PRs, test and deployment evidence; leave open until acceptance, including manual gates; avoid automatic PR closing keywords when acceptance is pending. Update the issue at decision, implementation, deployment, acceptance and handoff. Keep private evidence, strategies and personal information in Drive; only sanitized references/status in public issues. Calendar is for actual owner time reservations, linked to the issue, never a second tracker. Report any unavailable or unverified issue/Project updates at handoff.
+
+## Shared release contract
+
+- The canonical vendored release automation source and versioned data contract live in `release-tooling/`. Change the reference first, test it, and propagate reviewed copies through independent app PRs. Do not make app builds depend on a mutable shared repository ref or shared runtime service.
