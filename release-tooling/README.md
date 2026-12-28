@@ -12,3 +12,5 @@ Canonical, reusable release engine and reference frontend adapters for the indep
 App-specific deployment workflows remain in their own repositories. Never use package.json version bumps, automate commits to main, publish a GitHub Release for a failed deployment, or expose raw internal issue descriptions. No GitHub access token reaches a browser. State and deployment history are independent per repository.
 
 Track rollout and acceptance in [the portfolio release initiative](https://github.com/davidlwatsonjr/arcade/issues/48). This folder is tooling, not a second copy of project status or release history.
+
+- [Portfolio dialog contract](adapters/MODALS.md): dismissal, visual consistency, safe confirmation and verification.
