@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: node --test release-tooling/scripts/release-contract.node.mjs release-tooling/scripts/release-stamp.node.mjs
+      - run: node --test release-tooling/scripts/release-contract.node.mjs release-tooling/scripts/release-stamp.node.mjs release-tooling/adapters/modal-history.test.mjs
