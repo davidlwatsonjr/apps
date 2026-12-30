@@ -25,6 +25,35 @@ function runningRelease() {
     return null;
   }
 }
+export function UpdateNotice({ version, onUpdate, onHistory, onLater }) {
+  const action = { minHeight: 44, minWidth: 88, whiteSpace: "nowrap" };
+  return <Paper component="aside" aria-label="App update" elevation={8}
+    sx={{ position: "fixed", bottom: "max(12px, env(safe-area-inset-bottom))", right: "max(12px, env(safe-area-inset-right))",
+      left: { xs: "max(12px, env(safe-area-inset-left))", sm: "auto" }, width: { xs: "auto", sm: 360 }, zIndex: theme => theme.zIndex.modal,
+      p: 2, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", gap: 1.5, textAlign: "left",
+      boxSizing: "border-box", border: 1, borderColor: "divider", borderRadius: 4,
+      "@media (prefers-reduced-motion: no-preference)": { animation: "release-notice-in .25s ease-out" },
+      "@keyframes release-notice-in": { from: { opacity: 0, transform: "translateY(12px)" } } }}>
+    <Box aria-hidden="true" sx={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 3,
+      bgcolor: "action.selected", color: "primary.main" }}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14a2 2 0 0 0 2-2v-4M3 15v4a2 2 0 0 0 2 2"/></svg>
+    </Box>
+    <Box>
+      <Box role="status">
+        <Typography variant="subtitle1" component="strong" display="block" fontWeight={700} lineHeight={1.4}>Update available</Typography>
+        <Typography variant="body2" color="text.secondary">Refresh when you’re ready.</Typography>
+      </Box>
+      <Typography variant="body2" component="div" color="text.secondary">v{version} ·
+        <Button size="small" aria-haspopup="dialog" onClick={onHistory}
+          sx={{ minHeight: 44, minWidth: 0, my: -1, px: 0.5, textTransform: "none", textDecoration: "underline", "&:hover": { textDecoration: "underline" } }}>What's New</Button>
+      </Typography>
+    </Box>
+    <Stack direction="row" gap={1} flexWrap="wrap" justifyContent="flex-end" gridColumn="1 / -1">
+      <Button variant="outlined" color="inherit" sx={action} onClick={onLater}>Later</Button>
+      <Button variant="contained" sx={action} onClick={onUpdate}>Update now</Button>
+    </Stack>
+  </Paper>;
+}
 export default function ReleaseInfo({ release = runningRelease() }) {
   const [latest, setLatest] = useState(null);
   const [dismissed, setDismissed] = useState("");
@@ -74,18 +103,9 @@ export default function ReleaseInfo({ release = runningRelease() }) {
         {release && <Typography component="span" variant="caption" data-build={build} data-release={version}>v{version} · {build.slice(0, 7)}</Typography>}
         <Button size="small" color="inherit" aria-haspopup="dialog" onClick={() => open(release)}>What's New</Button>
       </Stack>
-      {latest && latest.build !== dismissed && <Paper component="aside" aria-label="App update" elevation={8}
-        sx={{position:"fixed",bottom:12,right:12,zIndex:1300,width:"min(360px, calc(100vw - 24px))",p:2,textAlign:"left",boxSizing:"border-box"}}>
-        <Box role="status">
-          <Typography variant="subtitle1" fontWeight={700}>Update available</Typography>
-          <Typography variant="body2">v{latest.version} · Refresh when you’re ready.</Typography>
-        </Box>
-        <Stack direction="row" gap={1} flexWrap="wrap" mt={1}>
-          <Button size="small" variant="outlined" onClick={() => open(latest, true)}>What's New</Button>
-          <Button size="small" variant="contained" onClick={() => window.location.reload()}>Update now</Button>
-          <Button size="small" onClick={() => setDismissed(latest.build)}>Later</Button>
-        </Stack>
-      </Paper>}
+      {latest && latest.build !== dismissed && <UpdateNotice version={latest.version}
+        onUpdate={() => window.location.reload()} onHistory={() => open(latest, true)}
+        onLater={() => setDismissed(latest.build)} />}
       <Dialog open={selected !== null} onClose={() => setSelected(null)} fullWidth maxWidth="sm" aria-labelledby="release-info-title">
         <DialogTitle id="release-info-title" sx={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:1}}>
           {pending ? "What’s new in v" + selected?.version : "What's New"}
